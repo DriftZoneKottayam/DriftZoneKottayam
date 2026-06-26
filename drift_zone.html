@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drift Zone — Lifestyle Store</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1a1a2e;
+      background: #ffffff;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      background: #26215C;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { font-size: 18px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #CECBF6; }
+    .logo span { color: #7F77DD; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { font-size: 13px; color: #AFA9EC; text-decoration: none; letter-spacing: 0.5px; cursor: pointer; }
+    .nav-links a:hover { color: #EEEDFE; }
+    .nav-right { display: flex; gap: 1rem; align-items: center; }
+    .nav-right i { font-size: 18px; color: #AFA9EC; cursor: pointer; }
+    .nav-right i:hover { color: #EEEDFE; }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 2rem;
+      text-align: center;
+      background: #EEEDFE;
+      border-bottom: 0.5px solid #CECBF6;
+    }
+    .hero-tag { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #534AB7; margin-bottom: 1rem; }
+    .hero h1 { font-size: 44px; font-weight: 500; line-height: 1.2; margin-bottom: 1rem; max-width: 560px; margin-left: auto; margin-right: auto; color: #26215C; }
+    .hero p { font-size: 15px; color: #3C3489; max-width: 400px; margin: 0 auto 2rem; line-height: 1.7; }
+    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn-primary { padding: 12px 28px; background: #534AB7; color: #EEEDFE; font-size: 13px; letter-spacing: 1px; border: none; cursor: pointer; border-radius: 8px; }
+    .btn-primary:hover { background: #3C3489; }
+    .btn-outline { padding: 12px 28px; background: transparent; color: #534AB7; font-size: 13px; letter-spacing: 1px; border: 1.5px solid #534AB7; cursor: pointer; border-radius: 8px; }
+    .btn-outline:hover { background: #CECBF6; }
+
+    /* SECTIONS */
+    .section { padding: 2.5rem 2rem; }
+    .section-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem; }
+    .section-title { font-size: 20px; font-weight: 500; color: #26215C; }
+    .see-all { font-size: 13px; color: #534AB7; cursor: pointer; }
+    .see-all:hover { color: #26215C; }
+
+    /* CATEGORIES */
+    .cats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+    .cat-card { border-radius: 12px; padding: 1.25rem 1rem; text-align: center; cursor: pointer; border: 1.5px solid transparent; transition: opacity 0.2s; }
+    .cat-card:hover { opacity: 0.85; }
+    .cat-watches { background: #EEEDFE; color: #534AB7; }
+    .cat-shades  { background: #E1F5EE; color: #0F6E56; }
+    .cat-tshirts { background: #FAECE7; color: #993C1D; }
+    .cat-boots   { background: #FAEEDA; color: #854F0B; }
+    .cat-sale    { background: #FBEAF0; color: #993556; }
+    .cat-card i  { font-size: 28px; margin-bottom: 10px; display: block; }
+    .cat-card p  { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+    .cat-card span { font-size: 11px; opacity: 0.7; }
+
+    /* PRODUCTS */
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+    .prod-card { border: 0.5px solid #e0e0e0; border-radius: 12px; overflow: hidden; cursor: pointer; background: #fff; transition: border-color 0.2s; }
+    .prod-card:hover { border-color: #7F77DD; }
+    .prod-img { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #f8f8f8; }
+    .prod-img img { width: 100%; height: 100%; object-fit: cover; }
+    .prod-img i { font-size: 52px; }
+    .prod-info { padding: 0.875rem; }
+    .prod-cat  { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #888; margin-bottom: 3px; }
+    .prod-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; color: #1a1a2e; }
+    .prod-desc { font-size: 11px; color: #888; margin-bottom: 8px; line-height: 1.4; }
+    .prod-footer { display: flex; justify-content: space-between; align-items: center; }
+    .prod-price { font-size: 15px; font-weight: 500; color: #534AB7; }
+    .add-btn { width: 28px; height: 28px; border-radius: 50%; background: #EEEDFE; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .add-btn i { font-size: 14px; color: #534AB7; }
+
+    /* BADGES */
+    .badge { display: inline-block; font-size: 10px; padding: 3px 8px; border-radius: 20px; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .badge-new     { background: #EEEDFE; color: #3C3489; }
+    .badge-sale    { background: #FBEAF0; color: #72243E; }
+    .badge-hot     { background: #FAEEDA; color: #633806; }
+    .badge-premium { background: #26215C; color: #CECBF6; }
+
+    /* ROLEX SPECIAL CARD */
+    .rolex-card { border: 1.5px solid #B8860B; }
+    .rolex-card:hover { border-color: #DAA520; }
+    .rolex-img { background: #2C2200; }
+
+    /* BANNER */
+    .banner {
+      background: #26215C;
+      border-radius: 12px;
+      padding: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 2rem 2rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .banner-text h2 { font-size: 22px; font-weight: 500; margin-bottom: 8px; color: #EEEDFE; }
+    .banner-text p  { font-size: 14px; color: #AFA9EC; line-height: 1.6; max-width: 380px; }
+    .banner-icons   { display: flex; gap: 1rem; }
+    .banner-icons i { font-size: 44px; color: #7F77DD; }
+    .btn-light { margin-top: 1.25rem; padding: 12px 28px; background: #534AB7; color: #EEEDFE; font-size: 13px; letter-spacing: 1px; border: none; cursor: pointer; border-radius: 8px; display: inline-block; }
+    .btn-light:hover { background: #7F77DD; }
+
+    /* FEATURES */
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; padding: 0 2rem 2rem; }
+    .feat { text-align: center; padding: 1rem; border-radius: 12px; background: #f5f5f5; }
+    .feat i { font-size: 22px; margin-bottom: 10px; display: block; }
+    .feat-ship i { color: #0F6E56; }
+    .feat-qual i  { color: #534AB7; }
+    .feat-ret i   { color: #D85A30; }
+    .feat-sup i   { color: #854F0B; }
+    .feat h4 { font-size: 14px; font-weight: 500; margin-bottom: 4px; color: #1a1a2e; }
+    .feat p  { font-size: 12px; color: #666; line-height: 1.5; }
+
+    /* DIVIDER */
+    .divider { border: none; border-top: 0.5px solid #e8e8e8; margin: 0; }
+
+    /* FOOTER */
+    footer {
+      padding: 1.5rem 2rem;
+      background: #26215C;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo { font-size: 14px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #CECBF6; }
+    .footer-logo span { color: #7F77DD; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 12px; color: #AFA9EC; text-decoration: none; }
+    .footer-links a:hover { color: #EEEDFE; }
+    .footer-copy { font-size: 12px; color: #7F77DD; }
+
+    /* INSTAGRAM SECTION */
+    .insta-section {
+      padding: 2.5rem 2rem;
+      text-align: center;
+      background: #EEEDFE;
+      border-top: 0.5px solid #CECBF6;
+    }
+    .insta-section h2 { font-size: 20px; font-weight: 500; color: #26215C; margin-bottom: 6px; }
+    .insta-section p  { font-size: 14px; color: #534AB7; margin-bottom: 1.25rem; }
+    .insta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, #833AB4, #FD1D1D, #F77737);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .insta-btn:hover { opacity: 0.9; }
+    .insta-btn i { font-size: 18px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero h1  { font-size: 28px; }
+      .banner   { flex-direction: column; margin: 0 1rem 1.5rem; }
+      .banner-icons { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Drift <span>Zone</span></div>
+  <div class="nav-links">
+    <a href="#">Watches</a>
+    <a href="#">Sunglasses</a>
+    <a href="#">T-shirts</a>
+    <a href="#">Boots</a>
+    <a href="#">All</a>
+  </div>
+  <div class="nav-right">
+    <i class="ti ti-search" aria-hidden="true"></i>
+    <i class="ti ti-heart" aria-hidden="true"></i>
+    <i class="ti ti-shopping-bag" aria-hidden="true"></i>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-tag">Drift Zone — Summer 2026</p>
+  <h1>Style for every part of your day</h1>
+  <p>Watches, sunglasses, tees, and boots — everything you need to look and feel great.</p>
+  <div class="hero-btns">
+    <button class="btn-primary">Shop the collection</button>
+    <button class="btn-outline">View lookbook</button>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-title">Shop by category</span>
+  </div>
+  <div class="cats-grid">
+    <div class="cat-card cat-watches"><i class="ti ti-clock" aria-hidden="true"></i><p>Watches</p><span>40+ styles</span></div>
+    <div class="cat-card cat-shades"><i class="ti ti-sunglasses" aria-hidden="true"></i><p>Sunglasses</p><span>25+ styles</span></div>
+    <div class="cat-card cat-tshirts"><i class="ti ti-shirt" aria-hidden="true"></i><p>T-shirts</p><span>50+ styles</span></div>
+    <div class="cat-card cat-boots"><i class="ti ti-boot" aria-hidden="true"></i><p>Boots</p><span>20+ styles</span></div>
+    <div class="cat-card cat-sale"><i class="ti ti-tag" aria-hidden="true"></i><p>Sale</p><span>Up to 40% off</span></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- PRODUCTS -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-title">Featured picks</span>
+    <span class="see-all">See all →</span>
+  </div>
+  <div class="products-grid">
+
+    <!-- Rolex Yacht-Master -->
+    <div class="prod-card rolex-card">
+      <div class="prod-img rolex-img">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0578/0988/4650/products/rolex-yacht-master-40-yellow-gold-16628-0007_5.jpg"
+          alt="Rolex Yacht-Master Gold"
+          onerror="this.style.display='none';this.parentNode.innerHTML='<i class=\'ti ti-clock\' style=\'font-size:52px;color:#DAA520;margin:auto\'></i>'"
+        >
+      </div>
+      <div class="prod-info">
+        <div class="badge badge-premium">Premium</div>
+        <p class="prod-cat">Watch</p>
+        <p class="prod-name">Rolex Yacht-Master Gold</p>
+        <p class="prod-desc">Includes box &amp; papers · Quartz · Gold finish</p>
+        <div class="prod-footer">
+          <span class="prod-price">₹2,500</span>
+          <button class="add-btn"><i class="ti ti-plus" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Casio Vintage -->
+    <div class="prod-card">
+      <div class="prod-img">
+        <img
+          src="https://www.casio.com/content/dam/casio/product-info/locales/in/en/timepiece/product/watch/A/A1/A168/A168WA-1W/assets/A168WA-1W_Seq1.png"
+          alt="Casio Vintage A168"
+          onerror="this.style.display='none';this.parentNode.innerHTML='<i class=\'ti ti-clock\' style=\'font-size:52px;color:#534AB7;margin:auto\'></i>'"
+        >
+      </div>
+      <div class="prod-info">
+        <div class="badge badge-new">New</div>
+        <p class="prod-cat">Watch</p>
+        <p class="prod-name">Casio Vintage A168</p>
+        <p class="prod-desc">Classic retro digital · Stainless steel</p>
+        <div class="prod-footer">
+          <span class="prod-price">₹2,499</span>
+          <button class="add-btn"><i class="ti ti-plus" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sunglasses -->
+    <div class="prod-card">
+      <div class="prod-img" style="background:#E1F5EE">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Aviator_sunglasses.jpg/640px-Aviator_sunglasses.jpg"
+          alt="Aviator Pro Sunglasses"
+          onerror="this.style.display='none';this.parentNode.innerHTML='<i class=\'ti ti-sunglasses\' style=\'font-size:52px;color:#0F6E56;margin:auto\'></i>'"
+        >
+      </div>
+      <div class="prod-info">
+        <div class="badge badge-hot">Trending</div>
+        <p class="prod-cat">Sunglasses</p>
+        <p class="prod-name">Aviator Pro UV400</p>
+        <p class="prod-desc">Full UV protection · Metal frame</p>
+        <div class="prod-footer">
+          <span class="prod-price">₹899</span>
+          <button class="add-btn"><i class="ti ti-plus" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- T-shirt -->
+    <div class="prod-card">
+      <div class="prod-img" style="background:#FAECE7">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Blue_Tshirt.jpg/640px-Blue_Tshirt.jpg"
+          alt="Essential Crew Tee"
+          onerror="this.style.display='none';this.parentNode.innerHTML='<i class=\'ti ti-shirt\' style=\'font-size:52px;color:#993C1D;margin:auto\'></i>'"
+        >
+      </div>
+      <div class="prod-info">
+        <div class="badge badge-sale">Sale</div>
+        <p class="prod-cat">T-shirt</p>
+        <p class="prod-name">Essential Crew Tee</p>
+        <p class="prod-desc">100% cotton · Multiple colours</p>
+        <div class="prod-footer">
+          <span class="prod-price">₹599</span>
+          <button class="add-btn"><i class="ti ti-plus" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Boots -->
+    <div class="prod-card">
+      <div class="prod-img" style="background:#FAEEDA">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Jackboots.jpg/640px-Jackboots.jpg"
+          alt="Urban Leather Boot"
+          onerror="this.style.display='none';this.parentNode.innerHTML='<i class=\'ti ti-boot\' style=\'font-size:52px;color:#854F0B;margin:auto\'></i>'"
+        >
+      </div>
+      <div class="prod-info">
+        <div class="badge badge-new">New</div>
+        <p class="prod-cat">Boots</p>
+        <p class="prod-name">Urban Leather Boot</p>
+        <p class="prod-desc">Genuine leather · Sizes 6–12</p>
+        <div class="prod-footer">
+          <span class="prod-price">₹3,999</span>
+          <button class="add-btn"><i class="ti ti-plus" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+  <div class="banner-text">
+    <h2>Complete your Drift Zone look</h2>
+    <p>Mix and match across our collections — from a weekend-ready tee and shades combo to a sharp watch and boot pairing for the week.</p>
+    <button class="btn-light">Shop all categories</button>
+  </div>
+  <div class="banner-icons">
+    <i class="ti ti-clock" aria-hidden="true"></i>
+    <i class="ti ti-sunglasses" aria-hidden="true"></i>
+    <i class="ti ti-shirt" aria-hidden="true"></i>
+    <i class="ti ti-boot" aria-hidden="true"></i>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="feat feat-ship">
+    <i class="ti ti-truck" aria-hidden="true"></i>
+    <h4>Free shipping</h4>
+    <p>On orders above ₹999 across India</p>
+  </div>
+  <div class="feat feat-qual">
+    <i class="ti ti-shield-check" aria-hidden="true"></i>
+    <h4>Quality assured</h4>
+    <p>Every product checked before dispatch</p>
+  </div>
+  <div class="feat feat-ret">
+    <i class="ti ti-refresh" aria-hidden="true"></i>
+    <h4>Easy returns</h4>
+    <p>15-day hassle-free return policy</p>
+  </div>
+  <div class="feat feat-sup">
+    <i class="ti ti-headset" aria-hidden="true"></i>
+    <h4>Support</h4>
+    <p>Mon–Sat, 10am–6pm IST</p>
+  </div>
+</div>
+
+<!-- INSTAGRAM SECTION -->
+<div class="insta-section">
+  <h2>Follow us on Instagram</h2>
+  <p>@driftzonekottayam · Stay updated with our latest drops, offers &amp; styles</p>
+  <a href="https://www.instagram.com/driftzonekottayam/" target="_blank" rel="noopener noreferrer" class="insta-btn">
+    <i class="ti ti-brand-instagram" aria-hidden="true"></i>
+    @driftzonekottayam
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Drift <span>Zone</span></div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+    <a href="https://www.instagram.com/driftzonekottayam/" target="_blank" rel="noopener noreferrer">Instagram</a>
+  </div>
+  <p class="footer-copy">© 2026 Drift Zone Lifestyle</p>
+</footer>
+
+</body>
+</html>
